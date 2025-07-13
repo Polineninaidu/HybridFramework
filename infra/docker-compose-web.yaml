@@ -1,0 +1,26 @@
+services:
+  postgres-db:
+    image: postgres:13-alpine
+    environment:
+      POSTGRES_DB: healenium
+      POSTGRES_USER: healenium_user
+      POSTGRES_PASSWORD: YDk2nmNs4s9aCP6K
+    volumes:
+      - healenium-db:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql  # ← NEW
+
+  hlm-backend:
+    image: healenium/hlm-backend:3.4.3
+    depends_on:
+      - postgres-db
+    environment:
+      SPRING_POSTGRES_DB: healenium
+      SPRING_POSTGRES_USER: healenium_user
+      SPRING_POSTGRES_PASSWORD: YDk2nmNs4s9aCP6K
+      SPRING_POSTGRES_SCHEMA: healenium                   # ← Specify schema
+      SPRING_POSTGRES_DB_HOST: postgres-db
+    ports:
+      - "7878:7878"
+
+volumes:
+  healenium-db:

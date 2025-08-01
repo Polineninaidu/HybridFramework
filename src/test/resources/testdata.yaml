@@ -1,0 +1,25 @@
+LoginData:
+  # This is for Data Driven Testing
+  - title: Software Developer
+    Firstname: Peter
+    MiddleInitial: J
+    Lastname: Jackson
+
+  # This is for Data Driven Testing
+  - title: QA Engineer
+    Firstname: Alice
+    MiddleInitial: B
+    Lastname: Cooper
+
+  # This is for Data Driven Testing
+  - title: Tester
+    Firstname: John
+    MiddleInitial: C
+    Lastname: Doe
+
+# This is for Single tone testing
+  - UserData: 78989
+    Credit: SBI
+
+Code:
+    Verification ID: SBITG

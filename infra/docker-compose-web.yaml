@@ -1,3 +1,5 @@
+version: "3.8"
+
 services:
   postgres-db:
     image: postgres:13-alpine
@@ -7,20 +9,38 @@ services:
       POSTGRES_PASSWORD: YDk2nmNs4s9aCP6K
     volumes:
       - healenium-db:/var/lib/postgresql/data
-      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql  # ← NEW
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+
+  mongo:
+    image: mongo
+    container_name: healenium-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
 
   hlm-backend:
     image: healenium/hlm-backend:3.4.3
     depends_on:
       - postgres-db
+      - mongo
     environment:
-      SPRING_POSTGRES_DB: healenium
-      SPRING_POSTGRES_USER: healenium_user
-      SPRING_POSTGRES_PASSWORD: YDk2nmNs4s9aCP6K
-      SPRING_POSTGRES_SCHEMA: healenium                   # ← Specify schema
-      SPRING_POSTGRES_DB_HOST: postgres-db
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/healenium
+      SPRING_DATASOURCE_USERNAME: healenium_user
+      SPRING_DATASOURCE_PASSWORD: YDk2nmNs4s9aCP6K
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/healenium
     ports:
       - "7878:7878"
 
+  screenshots-server:
+    image: nginx:alpine
+    container_name: infra-screenshots-server-1
+    volumes:
+      - "C:/Users/Harish Naidu/Downloads/Hybrid/infra/screenshots:/usr/share/nginx/html/screenshots"
+      - "./nginx.conf:/etc/nginx/nginx.conf:ro"   # ✅ Mount custom config
+    ports:
+      - "8888:80"
+
 volumes:
   healenium-db:
+  mongo-data:

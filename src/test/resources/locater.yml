@@ -1,7 +1,0 @@
-OrangeHRM:
-  username:
-    by: name
-    value: username
-  passwordField:
-    by: name
-    value: password

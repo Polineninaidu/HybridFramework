@@ -1,0 +1,28 @@
+Robo form:
+  title:
+    by: XPath
+    value: /html/body/div[2]/form/div/div[1]/div[1]/div[2]/input
+  Firstname:
+    by: name
+    value: 02frstname
+  Middle Initial:
+    by: name
+    value: 03middle_i
+  Last Name:
+    by: name
+    value: 04lastname
+  User ID:
+    by: name
+    value: 30_user_id
+  Credit Card Number:
+    by: name
+    value: 41ccnumber
+  Username:
+    by: name
+    value: username
+  Password:
+    by: name
+    value: password
+  Card Verification Code:
+    by: name
+    value: 43cvc

@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven 3.9.6'   // Must match the name configured in Jenkins > Global Tool Configuration
+        jdk 'JDK 17'          // Or JDK 11, whatever you configured in Jenkins
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code...'
+                // Use git step here if project is in Git
+                // git 'https://your-repo-url.git'
+            }
+        }
+
+        stage('Build & Run Specific Test') {
+            steps {
+                dir('C:/Users/Harish Naidu/Downloads/Hybrid') {
+                    bat 'mvn -Dtest=TestEmailRunner test'
+                }
+            }
+        }
+    }
+}
